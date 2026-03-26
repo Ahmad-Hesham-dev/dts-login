@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - DT Edu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a325c;
+            --primary-dark: #1e2c7a;
+            --secondary: #5a4fd9;
+            --accent: #00b894;
+            --light: #f8f9fa;
+            --dark: #2d3436;
+            --text: #333;
+            --text-light: #666;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --light: #1a1a2e;
+            --dark: #f8f9fa;
+            --text: #e6e6e6;
+            --text-light: #b0b0b0;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a2a6c, #0a325c, #00b894);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: auto;
+            position: relative;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* تأثيرات الخلفية المتحركة */
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite linear;
+        }
+
+        .bg-circle:nth-child(1) { width: 80px; height: 80px; top: 20%; left: 10%; animation-delay: 0s; }
+        .bg-circle:nth-child(2) { width: 150px; height: 150px; top: 60%; left: 80%; animation-delay: 2s; }
+        .bg-circle:nth-child(3) { width: 100px; height: 100px; top: 10%; left: 70%; animation-delay: 4s; }
+        .bg-circle:nth-child(4) { width: 120px; height: 120px; top: 80%; left: 20%; animation-delay: 6s; }
+        .bg-circle:nth-child(5) { width: 60px; height: 60px; top: 40%; left: 50%; animation-delay: 8s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 1100px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-section {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s infinite linear;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo {
+            width: 280px;
+            height: auto;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, white, #e1f0fa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-section h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-section p {
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 400px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            width: 150px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .feature i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .login-section {
+            flex: 1;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Tabs Style (new) */
+        .role-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 10px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            border-radius: 30px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            background: rgba(10, 50, 92, 0.1);
+        }
+
+        /* Teacher sub-sections */
+        .teacher-subs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0 20px;
+            justify-content: center;
+        }
+
+        .sub-btn {
+            background: #f0f2f5;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sub-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            background-color: white;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 62, 170, 0.2);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 42px;
+            color: var(--text-light);
+        }
+
+        .password-toggle {
+            position: absolute;
+            left: 15px;
+            top: 42px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .login-button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 62, 170, 0.4);
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: #fff;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.3s ease-out;
+            font-weight: 600;
+        }
+        .toast-success { background: #00b894; }
+        .toast-error { background: #e74c3c; }
+
+        @media (max-width: 968px) {
+            .container { flex-direction: column; max-width: 500px; }
+            .welcome-section { padding: 30px 20px; }
+            .login-section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <div class="logo-container">
+                <img src="logo.png" class="logo" alt="DT Edu Logo">
+                <div class="logo-text">DT Edu</div>
+            </div>
+            <h1>مرحباً بك في نظام DT Edu</h1>
+            <p>منصة التعليم التفاعلي المتكاملة لتجربة تعليمية استثنائية</p>
+            <div class="features">
+                <div class="feature"><i class="fas fa-graduation-cap"></i><span>تعليم تفاعلي</span></div>
+                <div class="feature"><i class="fas fa-chalkboard-teacher"></i><span>معلمون متميزون</span></div>
+                <div class="feature"><i class="fas fa-laptop-code"></i><span>منصة ذكية</span></div>
+                <div class="feature"><i class="fas fa-chart-line"></i><span>تتبع التقدم</span></div>
+            </div>
+        </div>
+
+        <div class="login-section">
+            <!-- Tabs -->
+            <div class="role-tabs">
+                <button class="tab-btn active" data-role="student">طالب</button>
+                <button class="tab-btn" data-role="parent">ولي أمر</button>
+                <button class="tab-btn" data-role="teacher">معلم</button>
+                <button class="tab-btn" data-role="manager">مدير</button>
+            </div>
+
+            <!-- Teacher sub-sections (hidden by default) -->
+            <div id="teacherSubs" class="teacher-subs" style="display: none;">
+                <button class="sub-btn active" data-sub="الرياضيات">الرياضيات</button>
+                <button class="sub-btn" data-sub="الفيزياء">الفيزياء</button>
+                <button class="sub-btn" data-sub="الكيمياء">الكيمياء</button>
+                <button class="sub-btn" data-sub="الأحياء">الأحياء</button>
+                <button class="sub-btn" data-sub="علوم الحاسوب">علوم الحاسوب</button>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="example@domain.com">
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="password" placeholder="********">
+                    <span class="password-toggle" id="togglePassword"><i class="fas fa-eye"></i></span>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <button type="submit" class="login-button">تسجيل الدخول</button>
+            </form>
+        </div>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+
+    <script>
+        // DOM elements
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const teacherSubsDiv = document.getElementById('teacherSubs');
+        const subBtns = document.querySelectorAll('.sub-btn');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const loginForm = document.getElementById('loginForm');
+        const toastContainer = document.getElementById('toast-container');
+
+        let currentRole = 'student';      // student, parent, teacher, manager
+        let currentSub = 'الرياضيات';     // only used when role is teacher
+
+        // Helper: show toast message
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Helper: validate email
+        function validateEmail(email) {
+            if (!email.trim()) return 'البريد الإلكتروني مطلوب';
+            if (!email.includes('@')) return 'البريد الإلكتروني يجب أن يحتوي على @';
+            const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            if (!emailRegex.test(email)) return 'صيغة البريد الإلكتروني غير صحيحة';
+            return '';
+        }
+
+        // Helper: validate password (min 8 chars, letters + numbers)
+        function validatePassword(password) {
+            if (!password) return 'كلمة المرور مطلوبة';
+            if (password.length < 8) return 'كلمة المرور يجب أن تكون 8 أحرف على الأقل';
+            const hasLetter = /[A-Za-z]/.test(password);
+            const hasNumber = /\d/.test(password);
+            if (!hasLetter || !hasNumber) return 'كلمة المرور يجب أن تحتوي على حروف وأرقام';
+            return '';
+        }
+
+        // Toggle password visibility
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            togglePassword.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        });
+
+        // Tab switching logic
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active class
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentRole = btn.getAttribute('data-role');
+
+                // Show/hide teacher sub-sections
+                if (currentRole === 'teacher') {
+                    teacherSubsDiv.style.display = 'flex';
+                } else {
+                    teacherSubsDiv.style.display = 'none';
+                }
+
+                // Clear previous errors
+                emailError.textContent = '';
+                passwordError.textContent = '';
+            });
+        });
+
+        // Sub-section selection for teacher
+        subBtns.forEach(sub => {
+            sub.addEventListener('click', () => {
+                subBtns.forEach(s => s.classList.remove('active'));
+                sub.classList.add('active');
+                currentSub = sub.getAttribute('data-sub');
+            });
+        });
+
+        // Form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            // Validate
+            const emailErr = validateEmail(email);
+            const passErr = validatePassword(password);
+
+            emailError.textContent = emailErr;
+            passwordError.textContent = passErr;
+
+            if (emailErr || passErr) {
+                showToast('يرجى تصحيح الأخطاء في النموذج', 'error');
+                return;
+            }
+
+            // Save to localStorage
+            const loginData = {
+                email: email,
+                password: password,
+                role: currentRole,
+                timestamp: new Date().toISOString()
+            };
+            if (currentRole === 'teacher') {
+                loginData.teacherSubSection = currentSub;
+            }
+
+            localStorage.setItem('dt_edu_login', JSON.stringify(loginData));
+            localStorage.setItem('savedEmail', email);
+            localStorage.setItem('savedPassword', password);
+            localStorage.setItem('savedRole', currentRole);
+            if (currentRole === 'teacher') {
+                localStorage.setItem('savedTeacherSub', currentSub);
+            } else {
+                localStorage.removeItem('savedTeacherSub');
+            }
+
+            showToast(`تم تسجيل الدخول بنجاح! (${currentRole === 'teacher' ? currentRole + ' - ' + currentSub : currentRole})`, 'success');
+            console.log('Saved to localStorage:', loginData);
+        });
+    </script>
+</body>
+</html>
